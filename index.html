@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C64 Christmas Album – Web</title>
+<meta name="claude:search" content="Web-Version einer Weihnachts-Demo für den Commodore 64 Ultimate: sieben Weihnachtslieder mit Vollbild-Pixelbildern, Kerzenflamme, Kirchenfenster-Glühen, tanzendem Schneemann und Kaminfeuer. Läuft im Browser wie eine Diashow mit Musik, Tasten F1 bis F8 wie am C64. RETURN schaltet ins Original von 1982 um. Retro-Demo, Chiptune-Ära, Pixel-Art.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#05070d;color:#dfe6f0;font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px}
+#stage{position:relative;width:min(calc(100vw - 16px),calc((100vh - 76px)*4/3));aspect-ratio:4/3;box-shadow:0 0 0 1px #1b2333,0 20px 60px #000;background:#000}
+#scr,#v82{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#000}
+#v82{object-fit:fill}
+#v82[hidden]{display:none}
+#bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#bar button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #2a3550;background:#111a2b;color:#dfe6f0;cursor:pointer}
+#bar button:hover{background:#1a2640}
+#bar button:focus-visible{outline:2px solid #ffd34d;outline-offset:2px}
+#bar kbd{font:12px ui-monospace,monospace;color:#8fa0c0;margin-right:5px}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#05070dcc;cursor:pointer;z-index:2}
+#start div{text-align:center;padding:24px}
+#start h1{font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0 0 10px;color:#fff}
+#start p{margin:6px 0;color:#b9c6dc}
+#start b{display:inline-block;margin-top:18px;padding:12px 26px;border-radius:10px;background:#c8102e;color:#fff;font-size:18px}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111a2bee;border:1px solid #2a3550;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="scr" width="384" height="256" aria-label="Demo-Bildschirm"></canvas>
+    <video id="v82" src="orig82.mp4" preload="metadata" playsinline hidden></video>
+  </div>
+  <div id="bar">
+    <button id="bPrev"><kbd>F3</kbd>Zurück</button>
+    <button id="bNext"><kbd>F5</kbd>Weiter</button>
+    <button id="bHelp"><kbd>F7</kbd>Hilfe</button>
+    <button id="bMeter"><kbd>F1</kbd>Pegel</button>
+    <button id="bPal"><kbd>F8</kbd>Farben</button>
+    <button id="b82"><kbd>RETURN</kbd>1982</button>
+    <button id="bFull">Vollbild</button>
+  </div>
+</div>
+<div id="start" role="button" tabindex="0">
+  <div>
+    <h1>Commodore 64 Christmas Album</h1>
+    <p>Remake für den C64 Ultimate von Run Stop Restored, hier als Web-Version.</p>
+    <p id="load">Lade Daten …</p>
+    <b>▶ Start</b>
+    <p style="font-size:13px;color:#8fa0c0;margin-top:18px">Remake © Run Stop Restored · Original 1982 © Commodore · Nicht-kommerzielles Fan-Projekt</p>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="assets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+
+# Node / lokale Server
+node_modules/
+npm-debug.log*
+.npm/
+
+# Original-Download und entpackte Rohdaten nicht einchecken (gross, fremde Rechte)
+*.zip
+xmas/
+data/
+*.pcm
+*.trk
+*.fpi
+*.bin
+
+# Build- und Testreste
+/tmp/
+*.log
+*.raw
+*.mkv
+*.wav
+test-results/
+playwright-report/
