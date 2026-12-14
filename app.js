@@ -39,7 +39,13 @@ const SCENES = [
   { n: 8, name: 'Kaminfeuer', audio: 'cal', fx: 'fire', dur: 150.528 }
 ];
 const audios = {};
-function getAudio(name) { return audios[name] || (audios[name] = Object.assign(new Audio('audio/' + name + '.mp3'), { preload: 'auto' })); }
+const blobs = {};
+function mediaUrl(path, type) {
+  const M = window.XMAS_MEDIA; if (!M || !M[path]) return path;   // single-file build carries media inline
+  if (!blobs[path]) { const bin = atob(M[path]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); blobs[path] = URL.createObjectURL(new Blob([u], { type })); M[path] = null; }
+  return blobs[path];
+}
+function getAudio(name) { return audios[name] || (audios[name] = Object.assign(new Audio(mediaUrl('audio/' + name + '.mp3', 'audio/mpeg')), { preload: 'auto' })); }
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2200); }
 
@@ -196,6 +202,7 @@ function frame(ts) {
 // ---------- 1982 mode: the original program, recorded from a C64 emulator ----------
 const T82 = [0, 31.7, 62.3, 84.6, 118.0, 144.4, 177.8, 207.1];            // start time (s) of each 1982 scene: intro, 7 songs
 const v82 = $('v82'); let mode82 = false;
+if (window.XMAS_MEDIA && window.XMAS_MEDIA['orig82.mp4']) v82.src = mediaUrl('orig82.mp4', 'video/mp4');
 function scene82() { const t = v82.currentTime; let i = 0; for (let k = 0; k < T82.length; k++) if (t >= T82[k] - 0.05) i = k; return i; }
 function toggle82() {
   if (!mode82) {

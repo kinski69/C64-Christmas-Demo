@@ -9,6 +9,7 @@ plus the **original 1982 Commodore demo**, as a video in the browser and as a re
 
 - Open `index.html` in a browser (works straight from disk) or put the folder on any web server, e.g. GitHub Pages.
 - No install, no dependencies. Runs in current browsers on desktop, phone and tablet.
+- **One file to share:** [`single/c64-christmas-album.html`](single/c64-christmas-album.html) (17.5 MB) contains everything – pictures, music and the 1982 video. Download it and open it.
 
 | Key | Function |
 |---|---|
@@ -69,6 +70,7 @@ dazu das **Commodore-Original von 1982** als Video im Browser und als echtes C64
 
 - `index.html` im Browser öffnen (auch direkt von der Festplatte) oder den Ordner auf einen Webserver legen, z. B. GitHub Pages.
 - Keine Installation, keine Abhängigkeiten. Läuft in aktuellen Browsern auf Desktop, Handy und Tablet.
+- **Eine Datei zum Weitergeben:** [`single/c64-christmas-album.html`](single/c64-christmas-album.html) (17,5 MB) enthält alles – Bilder, Musik und das 1982-Video. Herunterladen und öffnen.
 
 | Taste | Funktion |
 |---|---|
